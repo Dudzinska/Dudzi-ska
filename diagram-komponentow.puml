@@ -1,1 +1,27 @@
+@startuml
+component "Aplikacja mobilna\nFocusUnlock" as MOB
+component "Panel webowy\nmoderatora" as MOD_UI
+component "Serwis weryfikacji\n(Backend API)" as API
+database "Baza danych" as DB
+component "Zewnętrzny system AI\n(Vision API)" as AI
+component "System operacyjny\nurządzenia (Android)" as OS
 
+interface "REST API\nWeryfikacji" as I_API
+interface "API Panelu\nModeracji" as I_MOD
+interface "Vision API" as I_AI
+interface "UsageStats &\nOverlay API" as I_OS
+
+API -- I_API
+MOB -( I_API
+
+API -- I_MOD
+MOD_UI -( I_MOD
+
+AI -- I_AI
+API -( I_AI
+
+OS -- I_OS
+MOB -( I_OS
+
+API --> DB
+@enduml
